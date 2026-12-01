@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getCheckoutSession, verifyWebhookSignature, type CheckoutSession } from '@/lib/stripe';
-import { ensureEventForSession } from '@/lib/booking';
+import { ensureEventForSession, isSettled } from '@/lib/booking';
 
 // Stripe → "checkout.session.completed": create the paid event even if
 // the couple closed the tab before reaching the thank-you page.
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   try {
     // re-read from Stripe rather than trusting the payload body
     const session = await getCheckoutSession(id);
-    if (session.payment_status !== 'paid') return NextResponse.json({ received: true, pending: true });
+    if (!isSettled(session)) return NextResponse.json({ received: true, pending: true });
     const ev = await ensureEventForSession(session);
     console.log('[stripe] booked', ev.slug, ev.tier);
     return NextResponse.json({ received: true });

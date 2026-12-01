@@ -10,6 +10,10 @@ import { getTier, TIER_LIST, type TierId } from './tiers';
 import type { CheckoutSession } from './stripe';
 import type { EventRow } from './supabase';
 
+/** Paid, or nothing to pay (a 100%-off promo code). */
+export const isSettled = (s: { status?: string | null; payment_status: string }) =>
+  s.payment_status === 'paid' || (s.payment_status === 'no_payment_required' && s.status === 'complete');
+
 export const isTierId = (t: unknown): t is TierId => TIER_LIST.some((x) => x.id === t);
 
 export function isValidWeddingDate(s: string, today = new Date()): boolean {
@@ -28,7 +32,7 @@ export function isValidEmail(s: string): boolean {
 
 /** Why a session can't become an event, or null when it's good. */
 export function sessionProblem(s: CheckoutSession): string | null {
-  if (s.payment_status !== 'paid') return 'not paid';
+  if (!isSettled(s)) return 'not paid';
   const m = s.metadata ?? {};
   if (!isTierId(m.tier)) return 'unknown package';
   if (!m.couple_names || !isValidWeddingDateLoose(m.wedding_date)) return 'missing details';

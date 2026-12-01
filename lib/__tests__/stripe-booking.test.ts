@@ -58,6 +58,8 @@ describe('booking checks', () => {
     expect(sessionProblem(paid)).toBeNull();
     expect(sessionProblem({ ...paid, amount_total: 9000 })).toBeNull(); // promo code
     expect(sessionProblem({ ...paid, payment_status: 'unpaid' })).toBe('not paid');
+    expect(sessionProblem({ ...paid, payment_status: 'no_payment_required', amount_total: 0 })).toBeNull(); // 100% promo
+    expect(sessionProblem({ ...paid, payment_status: 'no_payment_required', status: 'open' })).toBe('not paid');
     expect(sessionProblem({ ...paid, amount_total: 99900 })).toBe('unexpected amount');
     expect(sessionProblem({ ...paid, currency: 'usd' })).toBe('wrong currency');
     expect(sessionProblem({ ...paid, metadata: { ...paid.metadata, tier: 'gold' } })).toBe('unknown package');

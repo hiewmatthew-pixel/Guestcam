@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Logo from '@/components/Logo';
 import QRCode from '@/components/QRCode';
 import { getCheckoutSession, type CheckoutSession } from '@/lib/stripe';
-import { ensureEventForSession } from '@/lib/booking';
+import { ensureEventForSession, isSettled } from '@/lib/booking';
 import { formatPriceCAD, getTier } from '@/lib/tiers';
 import { CONTACT_EMAIL } from '@/lib/contact';
 import { SITE_URL } from '@/lib/site';
@@ -56,7 +56,7 @@ export default async function BookingDonePage({ searchParams }: { searchParams: 
   } catch {
     return <Problem title="we couldn’t find that booking" body="This link may be incomplete. If you’ve paid, your booking is safe." />;
   }
-  if (session.payment_status !== 'paid') {
+  if (!isSettled(session)) {
     return (
       <Problem
         title="your payment is still processing"
