@@ -38,6 +38,12 @@ alter table public.events alter column manage_token set not null;
 alter table public.events add column if not exists reveal_at timestamptz;
 alter table public.events add column if not exists auto_approve boolean not null default true;
 create index if not exists events_manage_token_idx on public.events(manage_token);
+-- online bookings (Stripe Checkout); admin-only like every events column
+alter table public.events add column if not exists stripe_session_id text;
+alter table public.events add column if not exists customer_email text;
+alter table public.events add column if not exists amount_paid_cents integer;
+alter table public.events add column if not exists paid_at timestamptz;
+create unique index if not exists events_stripe_session_id_key on public.events(stripe_session_id) where stripe_session_id is not null;
 
 create table if not exists public.submissions (
   id uuid primary key default gen_random_uuid(),
