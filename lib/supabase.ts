@@ -36,6 +36,7 @@ export type EventRow = {
   customer_email?: string | null;
   amount_paid_cents?: number | null;
   paid_at?: string | null;
+  confirmation_sent_at?: string | null;
 };
 
 // Columns that are safe to expose to the anon (guest) client. The

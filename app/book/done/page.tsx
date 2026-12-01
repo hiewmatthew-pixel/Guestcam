@@ -3,9 +3,10 @@ import Link from 'next/link';
 import Logo from '@/components/Logo';
 import QRCode from '@/components/QRCode';
 import { getCheckoutSession, type CheckoutSession } from '@/lib/stripe';
-import { ensureEventForSession, isSettled } from '@/lib/booking';
+import { ensureEventForSession, isSettled, sendBookingConfirmation } from '@/lib/booking';
 import { formatPriceCAD, getTier } from '@/lib/tiers';
 import { CONTACT_EMAIL } from '@/lib/contact';
+import { isEmailConfigured } from '@/lib/email';
 import { SITE_URL } from '@/lib/site';
 import type { EventRow } from '@/lib/supabase';
 import CopyLink from './CopyLink';
@@ -68,6 +69,7 @@ export default async function BookingDonePage({ searchParams }: { searchParams: 
   let event: EventRow;
   try {
     event = await ensureEventForSession(session);
+    await sendBookingConfirmation(event);
   } catch (e) {
     console.error('[book/done] could not create event', session.id, (e as Error).message);
     return (
@@ -94,7 +96,7 @@ export default async function BookingDonePage({ searchParams }: { searchParams: 
       <p className="mt-4 text-ink/70 leading-relaxed">
         {tier.label} · {formatPriceCAD(event.amount_paid_cents != null ? event.amount_paid_cents / 100 : tier.price)} · wedding on{' '}
         {new Date(`${event.wedding_date}T12:00:00`).toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}.
-        Your camera is ready now. Stripe will email your receipt.
+        Your camera is ready now{isEmailConfigured() ? ', and we’ve emailed you these links' : ''}.
       </p>
 
       <div className="mt-10 rounded-sm border border-gold bg-white p-6">

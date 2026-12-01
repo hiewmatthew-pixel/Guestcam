@@ -43,6 +43,7 @@ alter table public.events add column if not exists stripe_session_id text;
 alter table public.events add column if not exists customer_email text;
 alter table public.events add column if not exists amount_paid_cents integer;
 alter table public.events add column if not exists paid_at timestamptz;
+alter table public.events add column if not exists confirmation_sent_at timestamptz;
 create unique index if not exists events_stripe_session_id_key on public.events(stripe_session_id) where stripe_session_id is not null;
 
 create table if not exists public.submissions (

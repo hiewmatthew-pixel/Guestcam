@@ -9,6 +9,10 @@ import { toSlug } from './validate';
 import { getTier, TIER_LIST, type TierId } from './tiers';
 import type { CheckoutSession } from './stripe';
 import type { EventRow } from './supabase';
+import { isEmailConfigured, sendEmail } from './email';
+import { bookingEmail } from './booking-email';
+import { CONTACT_EMAIL } from './contact';
+import { SITE_URL } from './site';
 
 /** Paid, or nothing to pay (a 100%-off promo code). */
 export const isSettled = (s: { status?: string | null; payment_status: string }) =>
@@ -88,4 +92,42 @@ export async function ensureEventForSession(s: CheckoutSession): Promise<EventRo
     if (raced.data) return raced.data as EventRow;
   }
   throw new Error('could not find a free event address');
+}
+
+/**
+ * Email the couple their links (and copy the studio), once per event.
+ * Called from both the thank-you page and the webhook; the database
+ * marker makes sure only one of them sends. Never throws.
+ */
+export async function sendBookingConfirmation(ev: EventRow): Promise<void> {
+  const to = ev.customer_email;
+  if (!to || !isEmailConfigured()) return;
+  const sb = getSupabaseAdmin();
+  if (!sb) return;
+  // claim the send: only the first caller gets the row back
+  const { data: claimed } = await sb
+    .from('events')
+    .update({ confirmation_sent_at: new Date().toISOString() })
+    .eq('id', ev.id)
+    .is('confirmation_sent_at', null)
+    .select('id')
+    .maybeSingle();
+  if (!claimed) return;
+  const msg = bookingEmail({
+    couple_names: ev.couple_names,
+    wedding_date: ev.wedding_date,
+    tier: ev.tier,
+    amount_paid_cents: ev.amount_paid_cents ?? null,
+    guestUrl: `${SITE_URL}/event/${ev.slug}`,
+    portalUrl: `${SITE_URL}/event/${ev.slug}/portal/${ev.manage_token}`,
+    tableCardUrl: `${SITE_URL}/event/${ev.slug}/qr`,
+  });
+  try {
+    await sendEmail({ to, bcc: CONTACT_EMAIL, replyTo: CONTACT_EMAIL, idempotencyKey: `booking-${ev.id}`, ...msg });
+    console.log('[booking] confirmation sent', ev.slug);
+  } catch (e) {
+    // release the claim so the next attempt (webhook retry / page reload) can try again
+    await sb.from('events').update({ confirmation_sent_at: null }).eq('id', ev.id);
+    console.error('[booking] confirmation email failed', ev.slug, (e as Error).message);
+  }
 }
