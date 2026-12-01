@@ -31,8 +31,10 @@ export default function TermsPage() {
 
       <H2>Booking and payment</H2>
       <p>
-        A 25% deposit reserves your date. The balance is invoiced through ShootProof. Cancellation,
-        rescheduling and refund terms are set out in your booking contract.
+        Online bookings are paid in full at checkout through Stripe, and your event is set up as
+        soon as payment goes through. Bookings by invoice are billed through ShootProof. Need to
+        change your date or cancel? Email us as soon as you can. Where we’ve sent you a booking
+        contract, its cancellation, rescheduling and refund terms apply.
       </p>
 
       <H2>For couples</H2>

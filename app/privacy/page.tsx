@@ -34,7 +34,9 @@ export default function PrivacyPage() {
       </p>
       <p className="mt-3">
         <strong>From couples:</strong> your names, wedding date, welcome message and the contact and
-        billing details you share with us by email and through ShootProof to book.
+        billing details you share with us to book: on our booking page (names, wedding date and
+        email), by email, and through ShootProof. Card payments are handled by Stripe; we never see
+        or store your card number.
       </p>
       <p className="mt-3">
         <strong>Automatically:</strong> your IP address and basic request details, used briefly to
@@ -77,7 +79,7 @@ export default function PrivacyPage() {
         We use trusted service providers bound by confidentiality and security obligations:
         Supabase (database and media storage, hosted in Canada), Vercel (website hosting and our
         off-site backup copy, hosted in Montréal, with a global network that delivers pages),
-        ShootProof (invoices and payment) and, only if you accept it, Google Analytics. Some of these providers are U.S. companies, so your
+        Stripe (online card payments), ShootProof (invoices) and, only if you accept it, Google Analytics. Some of these providers are U.S. companies, so your
         information may be accessible to authorities in the United States under its laws.
       </p>
 

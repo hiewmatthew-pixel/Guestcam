@@ -52,7 +52,7 @@ const FAQ = [
   },
   {
     q: 'how do we pay?',
-    a: 'A 25% deposit by e-transfer reserves your date. The balance is invoiced through ShootProof, which accepts credit card. We send a short contract before either payment.',
+    a: 'Book online and pay in full by card, Apple Pay or Google Pay through Stripe; your guest camera, QR code and private portal are ready the moment you pay. Prefer an invoice, or booking alongside photography? Email us and we’ll send one through ShootProof.',
   },
   {
     q: 'do you work outside Toronto?',
@@ -177,16 +177,22 @@ export default function PricingPage() {
                   ))}
                 </ul>
 
-                <a
-                  href={inquiryHref(t.label, t.price)}
+                <Link
+                  href={`/book/${t.id}`}
                   className={[
-                    'mt-10 block text-center py-3 text-xs uppercase tracking-widest',
+                    'mt-10 flex min-h-12 items-center justify-center text-xs uppercase tracking-widest',
                     isHero
                       ? 'bg-ink text-cream'
                       : 'border border-ink text-ink hover:bg-ink hover:text-cream transition-colors',
                   ].join(' ')}
                 >
-                  begin a conversation
+                  book &amp; pay · {formatPriceCAD(t.price)}
+                </Link>
+                <a
+                  href={inquiryHref(t.label, t.price)}
+                  className="mt-2 inline-flex min-h-11 items-center justify-center text-[10px] uppercase tracking-widest text-ink/70 hover:text-ink"
+                >
+                  <span className="border-b border-ink/30 pb-0.5">or ask us a question first</span>
                 </a>
               </article>
             );
@@ -194,8 +200,8 @@ export default function PricingPage() {
         </div>
 
         <p className="mt-10 text-center text-xs text-ink/70 max-w-md mx-auto leading-relaxed">
-          Reserve with a 25% deposit by e-transfer. The balance is invoiced through
-          ShootProof, and you can pay it by credit card.
+          Book online in two minutes: pay by card, Apple Pay or Google Pay and your
+          guest camera is ready instantly. Prefer an invoice? Email us and we’ll send one.
         </p>
         <p className="mt-3 text-center text-[10px] uppercase tracking-widest text-ink/70">
           Toronto-based · Prices in CAD · HST included

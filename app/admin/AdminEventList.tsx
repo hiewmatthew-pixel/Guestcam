@@ -289,6 +289,11 @@ export default function AdminEventList() {
                   {formatWeddingDate(ev.wedding_date, 'long') ?? ev.wedding_date} · /{ev.slug}
                 </p>
               </div>
+              {ev.paid_at && (
+                <span className="text-[10px] uppercase tracking-widest bg-gold/15 text-gold-deep px-2 py-1 rounded-sm">
+                  paid online
+                </span>
+              )}
               <span className="text-[10px] uppercase tracking-widest border border-warm-gray-light text-ink/70 px-2 py-1 rounded-sm">
                 {t.label}
               </span>

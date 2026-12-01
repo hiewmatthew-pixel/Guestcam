@@ -177,7 +177,7 @@ export function getTier(id: string | null | undefined): TierDef {
 }
 
 export function formatPriceCAD(n: number): string {
-  return `$${n} CAD`;
+  return `$${Number.isInteger(n) ? n : n.toFixed(2)} CAD`;
 }
 
 /**

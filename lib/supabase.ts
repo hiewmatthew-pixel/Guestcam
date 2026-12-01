@@ -31,6 +31,11 @@ export type EventRow = {
   reveal_at: string | null;
   auto_approve: boolean;
   created_at: string;
+  // online bookings (admin-only columns)
+  stripe_session_id?: string | null;
+  customer_email?: string | null;
+  amount_paid_cents?: number | null;
+  paid_at?: string | null;
 };
 
 // Columns that are safe to expose to the anon (guest) client. The

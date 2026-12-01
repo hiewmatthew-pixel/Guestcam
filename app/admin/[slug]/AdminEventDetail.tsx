@@ -259,6 +259,23 @@ export default function AdminEventDetail({ slug }: Props) {
             ? 'all filters'
             : `${tier.features.filters.length} filters`}
         </p>
+        {event.paid_at && (
+          <p className="mt-3 text-[11px] text-ink/70">
+            <span className="text-gold-deep">booked &amp; paid online</span>
+            {' · '}
+            {formatPriceCAD((event.amount_paid_cents ?? tier.price * 100) / 100)}
+            {' on '}
+            {new Date(event.paid_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}
+            {event.customer_email && (
+              <>
+                {' · '}
+                <a className="underline underline-offset-2" href={`mailto:${event.customer_email}`}>
+                  {event.customer_email}
+                </a>
+              </>
+            )}
+          </p>
+        )}
         {event.reveal_at && tier.features.revealMode && (
           <p className="mt-3 text-[11px] text-ink/70">
             gallery reveals{' '}
