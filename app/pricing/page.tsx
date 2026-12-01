@@ -6,6 +6,7 @@ import { CONTACT_EMAIL as INQUIRY_EMAIL } from '@/lib/contact';
 import { pageMetadata, SITE_NAME, SITE_URL } from '@/lib/site';
 import StudioLink from '@/components/StudioLink';
 import Analytics, { CookieSettingsLink } from '@/components/Analytics';
+import { REFUND_SUMMARY } from '@/lib/policy';
 
 const TITLE = 'Pricing: QR Code Wedding Camera & Live Photo Gallery';
 const DESCRIPTION =
@@ -53,6 +54,10 @@ const FAQ = [
   {
     q: 'how do we pay?',
     a: 'Book online and pay in full by card, Apple Pay or Google Pay through Stripe; your guest camera, QR code and private portal are ready the moment you pay. Prefer an invoice, or booking alongside photography? Email us and we’ll send one through ShootProof.',
+  },
+  {
+    q: 'what if our plans change?',
+    a: `Changing your date is free, and your links and QR code stay the same. ${REFUND_SUMMARY.split('. Date changes')[0]}. Full details are in our terms.`,
   },
   {
     q: 'do you work outside Toronto?',

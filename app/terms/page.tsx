@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { pageMetadata } from '@/lib/site';
 import LegalPage, { H2 } from '@/components/LegalPage';
 import { CONTACT_EMAIL, mailto } from '@/lib/contact';
+import { REFUND } from '@/lib/policy';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Terms',
@@ -32,9 +33,42 @@ export default function TermsPage() {
       <H2>Booking and payment</H2>
       <p>
         Online bookings are paid in full at checkout through Stripe, and your event is set up as
-        soon as payment goes through. Bookings by invoice are billed through ShootProof. Need to
-        change your date or cancel? Email us as soon as you can. Where we’ve sent you a booking
-        contract, its cancellation, rescheduling and refund terms apply.
+        soon as payment goes through. Bookings by invoice are billed through ShootProof. Prices are
+        in Canadian dollars and include HST.
+      </p>
+
+      <H2 id="refunds">Changes, cancellations and refunds</H2>
+      <ul className="list-disc pl-5 space-y-2">
+        <li>
+          <strong>Changing your date or names</strong> is free at any time before your wedding.
+          Email us and we’ll update your event; your links and QR code stay the same.
+        </li>
+        <li>
+          <strong>Changing package:</strong> upgrade any time by paying the difference. Downgrades
+          made {REFUND.fullRefundDays} or more days before your wedding are refunded the difference.
+        </li>
+        <li>
+          <strong>Cancel {REFUND.fullRefundDays} or more days before your wedding:</strong> full refund.
+        </li>
+        <li>
+          <strong>Cancel {REFUND.noRefundDays} to {REFUND.fullRefundDays - 1} days before:</strong>{' '}
+          {REFUND.partialRefundPercent}% refund.
+        </li>
+        <li>
+          <strong>Cancel within {REFUND.noRefundDays} days of your wedding, or after guests have
+          started using your camera:</strong> no refund, as your event has been prepared and reserved.
+        </li>
+        <li>
+          <strong>If GlanceCam fails on our side</strong> and your guests can’t capture or send at
+          all, we’ll refund you in full.
+        </li>
+      </ul>
+      <p className="mt-3">
+        To cancel, email{' '}
+        <a href={mailto('GlanceCam cancellation')} className="underline underline-offset-2">{CONTACT_EMAIL}</a>{' '}
+        with your names and wedding date; the date we receive your email counts. Refunds go back to
+        your original payment method and usually appear within {REFUND.refundBusinessDays} business
+        days. Where we’ve sent you a signed booking contract, its terms apply instead.
       </p>
 
       <H2>For couples</H2>

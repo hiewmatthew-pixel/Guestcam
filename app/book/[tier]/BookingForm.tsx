@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { startCheckoutAction } from '../actions';
 import { formatPriceCAD } from '@/lib/tiers';
+import { REFUND_SUMMARY } from '@/lib/policy';
 
 const inputClass =
   'mt-1 w-full min-h-12 rounded-sm border border-ink/20 bg-white px-3 text-base text-ink focus:border-gold-deep focus:outline-none focus:ring-2 focus:ring-gold/40 aria-[invalid=true]:border-red-700';
@@ -89,7 +90,9 @@ export default function BookingForm({ tier, price, testMode }: { tier: string; p
         {busy ? 'opening secure payment…' : `continue to payment · ${formatPriceCAD(price)}`}
       </button>
       <p className="text-center text-[11px] text-ink/60">
-        Secure checkout by Stripe · card, Apple Pay, Google Pay
+        {REFUND_SUMMARY}{' '}
+        <Link href="/terms#refunds" target="_blank" className="underline underline-offset-2">details</Link>
+        <span className="block mt-1">Secure checkout by Stripe · card, Apple Pay, Google Pay</span>
         {testMode && <span className="block mt-1 text-gold-deep">test mode: use card 4242 4242 4242 4242, any future date, any CVC</span>}
       </p>
     </form>
