@@ -1,6 +1,6 @@
 // Canvas text can't see the font-family name you'd write in CSS: next/font
-// registers Cormorant Garamond under a hashed family (e.g.
-// '__Cormorant_Garamond_3c1b2a') and exposes it through the
+// registers Cormorant Garamond under hashed families (latin + latin-ext,
+// see lib/brand-fonts.ts) and exposes them through the
 // --font-cormorant custom property on <html> (see app/layout.tsx). A
 // ctx.font of "Cormorant Garamond" therefore silently falls back to Times.
 // These helpers resolve the real family at runtime and make sure the
@@ -31,14 +31,20 @@ export function serifFont(
   return `${style}${opts.weight ?? 400} ${Math.round(sizePx)}px ${serifFamily()}`;
 }
 
-/** Just the first (hashed, real) family from --font-cormorant. */
-function primaryFamily(): string | null {
-  if (typeof document === 'undefined') return null;
+/**
+ * The real (bundled) families in --font-cormorant: the latin face and the
+ * latin-ext face for accented names. Metric-matched "Fallback" faces are
+ * skipped; they point at local Times and would make load() reject.
+ */
+function brandFamilies(): string[] {
+  if (typeof document === 'undefined') return [];
   const v = getComputedStyle(document.documentElement)
     .getPropertyValue('--font-cormorant')
     .trim();
-  const first = v.split(',')[0]?.trim();
-  return first || null;
+  return v
+    .split(',')
+    .map((f) => f.trim())
+    .filter((f) => f && !/fallback/i.test(f));
 }
 
 let fontsPromise: Promise<void> | null = null;
@@ -52,22 +58,24 @@ const SAMPLE_TEXT = 'Aa&·0123 ÀàÉéÑñ ĀāŁłŠš';
  * Never rejects and never blocks longer than ~3s (offline / blocked font
  * CSS) — in that case drawing proceeds with the fallback.
  *
- * Only the primary hashed family is loaded: next/font's metric-matched
- * fallback face is `src: local("Times New Roman")`, which errors where
- * that font isn't installed and would reject a load() of the full list.
+ * Both bundled faces are loaded (latin and latin-ext), each on its own:
+ * next/font's metric-matched fallback face is `src: local("Times New
+ * Roman")`, which errors where that font isn't installed.
  */
 export function ensureCanvasFonts(): Promise<void> {
   if (typeof document === 'undefined' || !('fonts' in document)) {
     return Promise.resolve();
   }
   if (fontsPromise) return fontsPromise;
-  const fam = primaryFamily();
-  if (!fam) return Promise.resolve();
-  const load = Promise.allSettled([
-    document.fonts.load(`italic 400 48px ${fam}`, SAMPLE_TEXT),
-    document.fonts.load(`italic 500 48px ${fam}`, SAMPLE_TEXT),
-    document.fonts.load(`400 48px ${fam}`, SAMPLE_TEXT),
-  ]).then(() => undefined);
+  const fams = brandFamilies();
+  if (fams.length === 0) return Promise.resolve();
+  const load = Promise.allSettled(
+    fams.flatMap((fam) => [
+      document.fonts.load(`italic 400 48px ${fam}`, SAMPLE_TEXT),
+      document.fonts.load(`italic 500 48px ${fam}`, SAMPLE_TEXT),
+      document.fonts.load(`400 48px ${fam}`, SAMPLE_TEXT),
+    ]),
+  ).then(() => undefined);
   fontsPromise = Promise.race([
     load,
     new Promise<void>((r) => setTimeout(r, LOAD_TIMEOUT_MS)),
