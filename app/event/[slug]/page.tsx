@@ -614,7 +614,7 @@ export default function EventCapturePage() {
   // Welcome
   if (stage === 'welcome') {
     return (
-      <main className="min-h-screen min-h-dvh flex flex-col pt-safe pb-safe">
+      <main className="min-h-screen min-h-dvh flex flex-col pt-safe pb-safe pl-safe pr-safe">
         {!demo && <UploadQueueStatus tone="light" />}
         <header className="px-6 pt-8 short:pt-3 flex items-center gap-3">
           <Link
@@ -745,7 +745,7 @@ export default function EventCapturePage() {
   // Review
   if (stage === 'review' && pendingUrl) {
     return (
-      <main className="min-h-screen min-h-dvh flex flex-col bg-ink text-cream pt-safe pb-safe">
+      <main className="min-h-screen min-h-dvh flex flex-col bg-ink text-cream pt-safe pb-safe pl-safe pr-safe">
         <header className="px-6 pt-6 flex items-center justify-between">
           <button
             onClick={retake}
@@ -860,7 +860,7 @@ export default function EventCapturePage() {
 
   // Capture
   return (
-    <main className="relative h-screen h-dvh overflow-hidden flex flex-col bg-ink text-cream pt-safe pb-safe">
+    <main className="relative h-screen h-dvh overflow-hidden flex flex-col bg-ink text-cream pt-safe pb-safe pl-safe pr-safe">
       {!demo && <UploadQueueStatus />}
       <header className="relative z-10 px-4 pt-3 pb-2 short:pt-2 short:pb-4 flex items-center justify-between short:bg-gradient-to-b short:from-black/70 short:to-transparent">
         <button

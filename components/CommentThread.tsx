@@ -121,7 +121,7 @@ export default function CommentThread({ eventId, submissionId }: Props) {
           onChange={(e) => setName(e.target.value)}
           maxLength={60}
           placeholder="your name (optional)"
-          className="w-full bg-cream/5 border border-cream/15 focus:border-gold outline-none text-cream placeholder:text-cream/65 text-sm px-3 py-2 rounded-sm"
+          className="w-full bg-cream/5 border border-cream/15 focus:border-gold outline-none text-cream placeholder:text-cream/65 text-base px-3 py-2 rounded-sm"
         />
         <div className="flex items-stretch gap-2">
           <input
@@ -129,7 +129,7 @@ export default function CommentThread({ eventId, submissionId }: Props) {
             onChange={(e) => setBody(e.target.value)}
             maxLength={280}
             placeholder="leave a short note…"
-            className="flex-1 bg-cream/5 border border-cream/15 focus:border-gold outline-none text-cream placeholder:text-cream/65 text-sm px-3 py-2 rounded-sm"
+            className="flex-1 bg-cream/5 border border-cream/15 focus:border-gold outline-none text-cream placeholder:text-cream/65 text-base px-3 py-2 rounded-sm"
             onClick={(e) => e.stopPropagation()}
           />
           <button

@@ -87,9 +87,9 @@ export default function EventQRPrintPage() {
       </header>
 
       {/* card (centered on screen, fills page when printed) */}
-      <div className="px-6 py-10 grid place-items-center print:p-0">
+      <div className="px-4 sm:px-6 py-10 grid place-items-center print:p-0">
         <article
-          className="print-card bg-cream border border-warm-gray-light rounded-md p-10 text-center max-w-md w-full"
+          className="print-card bg-cream border border-warm-gray-light rounded-md p-6 sm:p-10 text-center max-w-md w-full"
           style={{ aspectRatio: '4 / 6' }}
         >
           <Logo className="h-5 w-8 mx-auto text-ink" />
@@ -110,6 +110,7 @@ export default function EventQRPrintPage() {
                 aria-label={`QR code linking to ${captureUrl}`}
                 value={captureUrl}
                 size={220}
+                style={{ width: '100%', maxWidth: 220, height: 'auto' }}
                 bgColor="#F5F1EA"
                 fgColor="#1A1A1A"
                 level="H"

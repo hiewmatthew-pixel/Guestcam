@@ -379,7 +379,7 @@ export default function Gallery({
   return (
     <>
       {/* Tabs */}
-      <div className="sticky top-0 z-30 bg-cream/90 backdrop-blur supports-[backdrop-filter]:bg-cream/75 border-b border-ink/10">
+      <div className="sticky top-0 sticky-safe-top z-30 bg-cream/90 backdrop-blur supports-[backdrop-filter]:bg-cream/75 border-b border-ink/10">
         <div
           role="group"
           aria-label="show"
@@ -547,7 +547,7 @@ export default function Gallery({
       <div
         role="status"
         aria-live="polite"
-        className={`fixed ${selecting ? 'bottom-36' : 'bottom-6'} inset-x-0 z-[60] flex justify-center px-4 pointer-events-none`}
+        className={`fixed ${selecting ? 'bottom-[calc(9rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))]'} inset-x-0 z-[60] flex justify-center px-4 pointer-events-none`}
       >
         {toast && (
           <div className="max-w-md text-center bg-ink text-cream text-[10px] uppercase tracking-widest leading-relaxed px-4 py-2 rounded-2xl shadow-lg">
@@ -562,7 +562,7 @@ export default function Gallery({
 // --- Sort / filter bar ------------------------------------------------------
 
 const selectClass =
-  'min-h-11 w-full sm:w-auto sm:max-w-[11rem] rounded-sm border border-ink/15 bg-cream px-2 text-[12px] text-ink focus:border-gold-deep';
+  'min-h-11 w-full sm:w-auto sm:max-w-[11rem] rounded-sm border border-ink/15 bg-cream px-2 text-base text-ink focus:border-gold-deep';
 
 function RefineBar({
   refine,
@@ -830,7 +830,7 @@ function Lightbox({
         </>
       )}
 
-      <div className="min-h-full grid place-items-center px-4 pt-16 pb-safe-4">
+      <div className="min-h-full grid place-items-center px-4 [@media(orientation:landscape)_and_(max-height:500px)]:px-16 pt-16 pb-safe-4">
         <div
           className={[
             'max-w-5xl w-full grid grid-cols-[minmax(0,1fr)] gap-6 md:gap-8 items-start',

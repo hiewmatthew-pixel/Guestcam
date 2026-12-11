@@ -141,3 +141,46 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .snap-blink, .shutter-flash { display: none; }
 }
+
+/* ── iPhone Safari ─────────────────────────────────────────────────────
+   100vh on iOS is the height with the toolbar HIDDEN, so "full screen"
+   pages run under the address bar. Use the small viewport (toolbar
+   showing) for minimum heights: no jump as the toolbar slides away. */
+@supports (height: 100svh) {
+  .min-h-screen { min-height: 100svh; }
+}
+@supports (height: 100dvh) {
+  .h-screen { height: 100dvh; }
+}
+
+/* Notch / status bar / home indicator (viewport-fit=cover).
+   - Home-screen app (status bar is translucent): push page content
+     below the status bar. In the browser this is 0.
+   - Landscape: keep text out from under the notch side.
+   Full-screen camera pages handle their own insets (.pt-safe). */
+@supports (padding: env(safe-area-inset-top)) {
+  body {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  body > main:not(.pt-safe) {
+    margin-top: env(safe-area-inset-top, 0px);
+  }
+  /* full-bleed camera screens pad themselves */
+  body:has(> main.pt-safe) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .sticky-safe-top { top: env(safe-area-inset-top, 0px); }
+}
+
+/* Date fields: Safari centres the value and shrinks the box when empty */
+input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+  min-height: 3rem;
+}
+input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+}

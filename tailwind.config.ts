@@ -2,6 +2,9 @@ import type { Config } from 'tailwindcss';
 import plugin from 'tailwindcss/plugin';
 
 const config: Config = {
+  // iPhone keeps :hover applied after a tap; only use hover styles on
+  // devices that really hover (mouse/trackpad)
+  future: { hoverOnlyWhenSupported: true },
   content: [
     './app/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
